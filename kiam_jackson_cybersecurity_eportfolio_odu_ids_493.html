@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiam Jackson | Cybersecurity Analyst &amp; ODU ePortfolio</title>
+  <meta name="description" content="Academic and professional cybersecurity ePortfolio of Kiam Jackson, Senior B.S. Cybersecurity student at Old Dominion University, ODU Student SOC Analyst, and U.S. Navy Cyber Candidate." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060F1E',
+              900: '#0A192F',
+              800: '#112240',
+              700: '#1D3557',
+              600: '#233554'
+            },
+            slateLight: '#CCD6F6',
+            slateMuted: '#94A3B8',
+            offwhite: '#E6F1FF',
+            cyber: '#64FFDA',
+            oduGold: '#F59E0B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base High-Contrast Accessible Theme */
+    body {
+      background-color: #0A192F;
+      color: #E6F1FF;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle cyber grid background */
+    .cyber-grid {
+      background-image: 
+        linear-gradient(to right, rgba(100, 255, 218, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 255, 218, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Accessible Focus Ring */
+    *:focus-visible {
+      outline: 2px solid #64FFDA;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Page transition animation */
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A192F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #233554;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64FFDA;
+    }
+
+    /* Print Stylesheet for Resume Export */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, footer, .no-print, #toast-container, #artifact-modal {
+        display: none !important;
+      }
+      .page-view {
+        display: none !important;
+      }
+      #page-resume {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #resume-sheet {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      #resume-sheet h1, #resume-sheet h2, #resume-sheet h3, #resume-sheet p, #resume-sheet li, #resume-sheet span, #resume-sheet a {
+        color: #111827 !important;
+      }
+      #resume-sheet .print-accent {
+        color: #0F172A !important;
+        border-color: #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col selection:bg-cyber selection:text-navy-900">
+
+  <!-- Skip to Main Content Link for Screen Readers & Keyboard Users -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-cyber focus:text-navy-900 focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">
+    Skip to main content
+  </a>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-navy-600/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        
+        <!-- Brand / Identity -->
+        <a href="#home" data-route="home" class="flex items-center gap-3 group text-left" aria-label="Kiam Jackson Home">
+          <div class="w-10 h-10 rounded-lg bg-navy-800 border border-cyber/50 flex items-center justify-center font-mono font-bold text-cyber text-base group-hover:bg-cyber group-hover:text-navy-900 transition-colors">
+            KJ
+          </div>
+          <div>
+            <span class="block text-offwhite font-bold tracking-tight text-base sm:text-lg leading-tight">Kiam Jackson</span>
+            <span class="block font-mono text-xs text-cyber/90">ODU Cybersecurity ePortfolio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+          <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slateLight hover:text-cyber hover:bg-navy-800 transition-colors">Home</a>
+          <a href="#resume" data-route="resume" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slateLight hover:text-cyber hover:bg-navy-800 transition-colors">Resume</a>
+          <a href="#skills" data-route="skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slateLight hover:text-cyber hover:bg-navy-800 transition-colors">Skills</a>
+          <a href="#ids493" data-route="ids493" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slateLight hover:text-cyber hover:bg-navy-800 transition-colors">IDS 493</a>
+          
+          <!-- Courses Dropdown Menu -->
+          <div class="relative group" id="courses-dropdown-wrapper">
+            <button type="button" id="courses-menu-btn" aria-expanded="false" aria-haspopup="true" data-route="courses" class="nav-link inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-slateLight hover:text-cyber hover:bg-navy-800 transition-colors">
+              <span>Courses &amp; Experiences</span>
+              <svg class="w-4 h-4 text-cyber transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div role="menu" aria-label="Course Subpages" class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute right-0 mt-2 w-80 rounded-xl bg-navy-800 border border-navy-600 shadow-2xl p-2 z-50">
+              <a href="#courses" data-route="courses" role="menuitem" class="block px-3 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider text-cyber hover:bg-navy-700/70 border-b border-navy-600/60 mb-1">
+                All 5 Courses &amp; Artifacts Overview →
+              </a>
+              <a href="#course-cs462" data-route="course-cs462" role="menuitem" class="block px-3 py-2 rounded-lg text-sm text-offwhite hover:bg-navy-700/70 hover:text-cyber">
+                <span class="font-mono text-xs text-oduGold block">CS 462 • Spring 2026</span>
+                Cybersecurity Fundamentals (Change Healthcare)
+              </a>
+              <a href="#course-cyse368" data-route="course-cyse368" role="menuitem" class="block px-3 py-2 rounded-lg text-sm text-offwhite hover:bg-navy-700/70 hover:text-cyber">
+                <span class="font-mono text-xs text-cyber block">CYSE 368 • Fall 2026</span>
+                ODU Student SOC Experiential Learning
+              </a>
+              <a href="#course-cyse406" data-route="course-cyse406" role="menuitem" class="block px-3 py-2 rounded-lg text-sm text-offwhite hover:bg-navy-700/70 hover:text-cyber">
+                <span class="font-mono text-xs text-cyber block">CYSE 406 • Fall 2026</span>
+                Ethical Hacking &amp; Penetration Testing Lab
+              </a>
+              <a href="#course-cyse495" data-route="course-cyse495" role="menuitem" class="block px-3 py-2 rounded-lg text-sm text-offwhite hover:bg-navy-700/70 hover:text-cyber">
+                <span class="font-mono text-xs text-cyber block">CYSE 495 • Spring 2026</span>
+                Autonomous Vehicle Cybersecurity
+              </a>
+              <a href="#course-it450" data-route="course-it450" role="menuitem" class="block px-3 py-2 rounded-lg text-sm text-offwhite hover:bg-navy-700/70 hover:text-cyber">
+                <span class="font-mono text-xs text-cyber block">IT 450 • Spring 2026</span>
+                AI-Driven IT Operations &amp; Governance
+              </a>
+            </div>
+          </div>
+
+          <a href="#contact" data-route="contact" class="nav-link ml-1 px-4 py-2 rounded-lg text-sm font-semibold bg-cyber/10 text-cyber border border-cyber/40 hover:bg-cyber hover:text-navy-900 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu" class="lg:hidden p-2.5 rounded-lg bg-navy-800 border border-navy-600 text-offwhite hover:text-cyber">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" class="hidden lg:hidden bg-navy-800 border-t border-navy-600 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#home" data-route="home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-navy-700 hover:text-cyber">Home</a>
+      <a href="#resume" data-route="resume" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-navy-700 hover:text-cyber">Resume</a>
+      <a href="#skills" data-route="skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-navy-700 hover:text-cyber">Skills</a>
+      <a href="#ids493" data-route="ids493" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-offwhite hover:bg-navy-700 hover:text-cyber">IDS 493 Reflection</a>
+      <a href="#courses" data-route="courses" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-cyber bg-navy-900/60">Courses &amp; Experiences (All 5)</a>
+      <div class="pl-4 space-y-1 border-l-2 border-navy-600 ml-2">
+        <a href="#course-cs462" data-route="course-cs462" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slateLight hover:text-cyber">1. CS 462: Cybersecurity Fundamentals</a>
+        <a href="#course-cyse368" data-route="course-cyse368" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slateLight hover:text-cyber">2. CYSE 368: ODU Student SOC</a>
+        <a href="#course-cyse406" data-route="course-cyse406" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slateLight hover:text-cyber">3. CYSE 406: Ethical Hacking Lab</a>
+        <a href="#course-cyse495" data-route="course-cyse495" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slateLight hover:text-cyber">4. CYSE 495: Autonomous Vehicles</a>
+        <a href="#course-it450" data-route="course-it450" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slateLight hover:text-cyber">5. IT 450: AI-Driven IT Operations</a>
+      </div>
+      <a href="#contact" data-route="contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-navy-900 bg-cyber text-center mt-2">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="main-content" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME                                                          -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-heading">
+      <!-- Hero Banner -->
+      <div class="bg-navy-800/90 border border-navy-600 rounded-2xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Left Column: Narrative & CTA -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900 border border-cyber/40 text-xs font-mono text-cyber">
+              <span class="w-2 h-2 rounded-full bg-cyber animate-pulse" aria-hidden="true"></span>
+              <span>OLD DOMINION UNIVERSITY • B.S. CYBERSECURITY</span>
+            </div>
+
+            <h1 id="home-heading" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-offwhite leading-tight">
+              Kiam Jackson
+            </h1>
+
+            <p class="text-lg sm:text-xl font-semibold text-oduGold">
+              Cybersecurity Analyst &nbsp;|&nbsp; U.S. Navy Cyber Candidate &nbsp;|&nbsp; ODU Student SOC
+            </p>
+
+            <p class="text-base sm:text-lg text-slateLight leading-relaxed max-w-3xl">
+              Welcome to my professional and academic ePortfolio. As a senior Bachelor of Science in Cybersecurity student at <strong class="text-offwhite">Old Dominion University</strong> in Norfolk, Virginia, my work bridges rigorous interdisciplinary theory, enterprise Security Operations Center (SOC) defense, and real-world risk management—preparing me to defend mission-critical networks as a <strong class="text-offwhite">U.S. Navy Cyber Security Officer</strong>.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="pt-3 flex flex-wrap gap-3 sm:gap-4">
+              <a href="#courses" data-route="courses" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyber text-navy-900 font-bold text-sm sm:text-base hover:bg-cyber/90 transition-all shadow-lg">
+                <span>Explore Course Artifacts (5)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="#resume" data-route="resume" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-offwhite border border-navy-600 hover:border-cyber hover:text-cyber font-semibold text-sm sm:text-base transition-all">
+                <span>View Resume</span>
+              </a>
+              <a href="#ids493" data-route="ids493" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-oduGold border border-oduGold/40 hover:bg-oduGold/10 font-semibold text-sm sm:text-base transition-all">
+                <span>IDS 493 Program Reflection</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Accessible Profile Emblem & Photo Option -->
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="w-full max-w-xs bg-navy-900 border border-navy-600 rounded-2xl p-6 text-center shadow-xl">
+              <!-- Custom SVG Security Crest & Portrait Frame -->
+              <div id="profile-visual-container" class="relative w-40 h-40 mx-auto mb-4 rounded-full bg-gradient-to-br from-navy-700 via-navy-800 to-navy-950 border-2 border-cyber/70 flex items-center justify-center shadow-inner overflow-hidden">
+                <svg id="default-profile-svg" class="w-32 h-32" viewBox="0 0 140 140" role="img" aria-label="Kiam Jackson Professional Cyber Crest Emblem featuring initials KJ, ODU Crown Motif, and Defense Shield">
+                  <defs>
+                    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#1D3557" />
+                      <stop offset="100%" stop-color="#0A192F" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Outer Ring -->
+                  <circle cx="70" cy="70" r="64" fill="none" stroke="#64FFDA" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <!-- Defense Shield -->
+                  <path d="M70 18 L112 34 V68 C112 96 93 115 70 124 C47 115 28 96 28 68 V34 Z" fill="url(#shieldGrad)" stroke="#F59E0B" stroke-width="2.5" />
+                  <!-- Crown / Navy Anchor Accent -->
+                  <path d="M54 44 L61 36 L70 43 L79 36 L86 44 Z" fill="#F59E0B" />
+                  <!-- Monogram KJ -->
+                  <text x="70" y="83" text-anchor="middle" fill="#E6F1FF" font-family="Inter, sans-serif" font-weight="800" font-size="30" letter-spacing="1">KJ</text>
+                  <!-- Bottom Sub-bar -->
+                  <text x="70" y="102" text-anchor="middle" fill="#64FFDA" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">CYBER • ODU</text>
+                </svg>
+                <img id="uploaded-profile-img" src="" alt="Formal portrait of Kiam Jackson wearing a dark suit and academic achievement medallion" class="hidden w-full h-full object-cover object-top" />
+              </div>
+
+              <h2 class="text-lg font-bold text-offwhite">Kiam Jackson</h2>
+              <p class="text-xs font-mono text-cyber mt-1">Norfolk, Virginia • Class of 2027</p>
+              
+              <!-- Optional Photo Uploader so Kiam can display his clean headshot without banner -->
+              <div class="mt-4 pt-3 border-t border-navy-600/80">
+                <label for="headshot-upload" class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-mono text-slateMuted hover:text-cyber transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span>Load Personal Headshot</span>
+                </label>
+                <input id="headshot-upload" type="file" accept="image/*" class="sr-only" aria-label="Upload personal headshot photograph" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Thesis & Audience Statement -->
+      <article class="mt-10 bg-navy-800/70 border border-navy-600 rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-navy-600 pb-4 mb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-cyber">Portfolio Purpose &amp; Overarching Narrative</span>
+            <h2 class="text-2xl font-bold text-offwhite mt-1">From Classroom Foundations to Live Security Operations</h2>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-md bg-navy-900 border border-navy-600 text-xs font-mono text-slateLight">
+            Intended Audience: Employers, U.S. Navy Boards &amp; ODU Faculty
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slateLight leading-relaxed text-sm sm:text-base">
+          <p>
+            Cybersecurity is rarely solved by a single tool or firewall rule—it is an operational, analytical, and human discipline. Throughout my studies at Old Dominion University, I have intentionally paired technical computer science and networking coursework with hands-on threat investigation in the <strong class="text-offwhite">ODU Student Security Operations Center (SOC)</strong>.
+          </p>
+          <p>
+            Every artifact curated in this ePortfolio demonstrates how I translate technical telemetry—from SIEM correlation rules and EDR process trees to ransomware case studies and penetration testing labs—into clear, actionable risk decisions. Whether briefing a senior SOC analyst or presenting enterprise defense strategies, my focus remains constant: <strong class="text-cyber">calm focus under pressure, disciplined verification, and mission-ready defense.</strong>
+          </p>
+        </div>
+      </article>
+
+      <!-- Three Core Pillars Cards -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 hover:border-cyber/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-cyber/10 border border-cyber/30 flex items-center justify-center text-cyber mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-offwhite">Live SOC Threat Triage</h3>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Investigating real-time enterprise alerts at the ODU Student SOC using <strong class="text-offwhite">IBM QRadar, CrowdStrike Falcon, Microsoft Defender (KQL), and PagerDuty</strong> to separate benign anomalies from true security threats.
+            </p>
+          </div>
+          <a href="#course-cyse368" data-route="course-cyse368" class="mt-5 inline-flex items-center gap-1.5 text-sm font-mono text-cyber hover:underline">
+            <span>Inspect SOC Investigation Artifact</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 hover:border-oduGold/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-oduGold/10 border border-oduGold/30 flex items-center justify-center text-oduGold mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-offwhite">5 Curated Course Artifacts</h3>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Full case studies and technical lab reports covering the <strong class="text-offwhite">Change Healthcare Ransomware Breach (CS 462)</strong>, ethical hacking labs, autonomous vehicle security, and AI governance.
+            </p>
+          </div>
+          <a href="#courses" data-route="courses" class="mt-5 inline-flex items-center gap-1.5 text-sm font-mono text-oduGold hover:underline">
+            <span>Browse All 5 Courses</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 hover:border-cyber/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-cyber/10 border border-cyber/30 flex items-center justify-center text-cyber mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-offwhite">U.S. Navy Cyber Readiness</h3>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Combining technical resilience, disciplined escalation reporting, and leadership ambition in Hampton Roads to transition into active naval cyber defense operations.
+            </p>
+          </div>
+          <a href="#skills" data-route="skills" class="mt-5 inline-flex items-center gap-1.5 text-sm font-mono text-cyber hover:underline">
+            <span>Review Skills &amp; Competencies</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: RESUME                                                        -->
+    <!-- ===================================================================== -->
+    <section id="page-resume" class="page-view" aria-labelledby="resume-heading">
+      <!-- Page Context Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-cyber">Curriculum Vitae &amp; Operational Record</span>
+          <h1 id="resume-heading" class="text-3xl font-extrabold text-offwhite mt-1">Professional Resume</h1>
+          <p class="text-sm text-slateLight mt-1">
+            A comprehensive overview of my education at Old Dominion University, active SOC analyst experience, technical stack, and cybersecurity research.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber text-navy-900 font-bold text-sm hover:bg-cyber/90 transition-colors shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print / Save as PDF</span>
+          </button>
+          <a href="#contact" data-route="contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 border border-navy-600 text-offwhite hover:border-cyber hover:text-cyber font-semibold text-sm transition-colors">
+            <span>Request References</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Executive Resume Sheet -->
+      <article id="resume-sheet" class="bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+        
+        <!-- Resume Top Header -->
+        <div class="border-b border-navy-600 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4 print-accent">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-offwhite">KIAM JACKSON</h2>
+            <p class="text-base sm:text-lg font-semibold text-cyber mt-1">Cybersecurity Analyst &nbsp;|&nbsp; U.S. Navy Cyber Candidate &nbsp;|&nbsp; ODU Student SOC</p>
+            <p class="text-sm text-slateLight mt-1">Norfolk / Hampton Roads, Virginia</p>
+          </div>
+          <div class="text-sm text-slateLight space-y-1 lg:text-right font-mono">
+            <p>Phone: <a href="tel:7574503486" class="text-offwhite hover:text-cyber underline decoration-navy-600">(757) 450-3486</a></p>
+            <p>Primary Email: <a href="mailto:kiamj244@gmail.com" class="text-offwhite hover:text-cyber underline decoration-navy-600">kiamj244@gmail.com</a></p>
+            <p>University Email: <a href="mailto:kjack079@odu.edu" class="text-offwhite hover:text-cyber underline decoration-navy-600">kjack079@odu.edu</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/kiam-jackson-9734a2257" target="_blank" rel="noopener noreferrer" class="text-cyber hover:underline">linkedin.com/in/kiam-jackson-9734a2257</a></p>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div>
+          <h3 class="text-sm font-mono uppercase tracking-widest text-oduGold font-bold mb-2">Professional Summary</h3>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Senior Bachelor of Science in Cybersecurity student at Old Dominion University (GPA: 3.01, Expected Graduation: May 2027) and Student Security Analyst at the ODU Student Security Operations Center (SOC). Experienced in real-time SIEM/EDR alert triage, process-tree forensic analysis, KQL threat hunting, and structured incident escalation using IBM QRadar, CrowdStrike Falcon, Microsoft Defender, and PagerDuty. Calm, detail-oriented team contributor preparing for commissioned service in U.S. Navy Cyber Operations.
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <h3 class="text-sm font-mono uppercase tracking-widest text-oduGold font-bold mb-3">Education</h3>
+          <div class="bg-navy-900/70 border border-navy-600/80 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 print-accent">
+            <div>
+              <h4 class="text-base sm:text-lg font-bold text-offwhite">Old Dominion University (ODU) — Norfolk, Virginia</h4>
+              <p class="text-sm text-cyber font-medium">Bachelor of Science in Cybersecurity</p>
+              <p class="text-xs sm:text-sm text-slateLight mt-1">Relevant Coursework: Cybersecurity Fundamentals (CS 462), Ethical Hacking &amp; Penetration Testing (CYSE 406), SOC Experiential Learning (CYSE 368), Autonomous Vehicle Cybersecurity (CYSE 495), AI-Driven IT Operations (IT 450), Senior Synthesis (IDS 493).</p>
+            </div>
+            <div class="sm:text-right shrink-0 font-mono text-xs sm:text-sm">
+              <span class="block text-offwhite font-semibold">Aug 2022 – Expected May 2027</span>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-oduGold/15 text-oduGold border border-oduGold/30">GPA: 3.01</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div>
+          <h3 class="text-sm font-mono uppercase tracking-widest text-oduGold font-bold mb-3">Operational &amp; Work Experience</h3>
+          <div class="space-y-4">
+            
+            <!-- Role 1 -->
+            <div class="bg-navy-900/70 border border-navy-600/80 rounded-xl p-4 sm:p-5 print-accent">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                <div>
+                  <h4 class="text-base sm:text-lg font-bold text-offwhite">Student Security Analyst</h4>
+                  <p class="text-sm text-cyber font-medium">Old Dominion University Student Security Operations Center (SOC) • Norfolk, VA</p>
+                </div>
+                <span class="font-mono text-xs sm:text-sm text-slateLight">Aug 2026 – Present</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 text-sm text-slateLight leading-relaxed">
+                <li>Monitor, triage, and investigate live university enterprise security alerts across <strong class="text-offwhite">IBM QRadar, CrowdStrike Falcon, Microsoft Defender, and PagerDuty</strong>.</li>
+                <li>Inspect EDR process trees, validate suspicious SHA256/MD5 file hashes and URLs via VirusTotal, and execute <strong class="text-offwhite">KQL Advanced Hunting</strong> queries to distinguish benign administrative behavior from true-positive intrusions.</li>
+                <li>Prioritize concurrent alerts based on organizational risk and author concise, structured escalation reports for senior security engineers.</li>
+              </ul>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="bg-navy-900/70 border border-navy-600/80 rounded-xl p-4 sm:p-5 print-accent">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                <div>
+                  <h4 class="text-base sm:text-lg font-bold text-offwhite">Fulfillment &amp; Logistics Associate</h4>
+                  <p class="text-sm text-cyber font-medium">Amazon Flex • Hampton Roads, VA</p>
+                </div>
+                <span class="font-mono text-xs sm:text-sm text-slateLight">Feb 2025 – Present</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 text-sm text-slateLight leading-relaxed">
+                <li>Execute high-volume, time-sensitive logistics operations requiring sustained focus, strict route optimization, and attention to detail.</li>
+                <li>Maintain consistent operational reliability, digital scanner accuracy, and customer service excellence under tight deadlines.</li>
+              </ul>
+            </div>
+
+            <!-- Role 3 -->
+            <div class="bg-navy-900/70 border border-navy-600/80 rounded-xl p-4 sm:p-5 print-accent">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                <div>
+                  <h4 class="text-base sm:text-lg font-bold text-offwhite">Independent Owner &amp; Operations Lead</h4>
+                  <p class="text-sm text-cyber font-medium">Mobile Auto Detailing Venture • Hampton Roads, VA</p>
+                </div>
+                <span class="font-mono text-xs sm:text-sm text-slateLight">2026</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 text-sm text-slateLight leading-relaxed">
+                <li>Managed client scheduling, service quality assurance, inventory logistics, and secure digital payment workflows independently.</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Technical Skills Grid -->
+        <div>
+          <h3 class="text-sm font-mono uppercase tracking-widest text-oduGold font-bold mb-3">Technical Skills &amp; Security Tooling</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <span class="block font-mono text-xs text-cyber uppercase mb-1">SIEM, EDR &amp; Incident Response</span>
+              <p class="text-slateLight">IBM QRadar, CrowdStrike Falcon, Microsoft Defender (Advanced Hunting / KQL), PagerDuty, Process Tree Analysis</p>
+            </div>
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <span class="block font-mono text-xs text-cyber uppercase mb-1">Reconnaissance &amp; Exploitation Labs</span>
+              <p class="text-slateLight">Nmap, Metasploit Framework, VirusTotal, Shodan, Netcraft, WHOIS, dig, Vulnerability Assessment</p>
+            </div>
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <span class="block font-mono text-xs text-cyber uppercase mb-1">Operating Systems &amp; Virtualization</span>
+              <p class="text-slateLight">Kali Linux, Ubuntu Linux, Windows 11 / Server Administration, Oracle VirtualBox, Metasploitable2</p>
+            </div>
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <span class="block font-mono text-xs text-cyber uppercase mb-1">Programming, Scripting &amp; Networking</span>
+              <p class="text-slateLight">Python, Kusto Query Language (KQL), Bash/CLI, TCP/IP Networking, DNS, Identity &amp; Access Controls (MFA / Zero Trust)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Research Projects -->
+        <div>
+          <h3 class="text-sm font-mono uppercase tracking-widest text-oduGold font-bold mb-3">Selected Cybersecurity Research Projects</h3>
+          <div class="space-y-3 text-sm text-slateLight">
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <div class="flex flex-wrap justify-between gap-2">
+                <strong class="text-offwhite">The Change Healthcare Ransomware Attack: Case Study &amp; Defense Architecture</strong>
+                <span class="font-mono text-xs text-cyber">Spring 2026 (CS 462)</span>
+              </div>
+              <p class="mt-1">Analyzed the February 2024 ALPHV/BlackCat breach affecting 190M+ records, tracing single-factor credential compromise, lateral movement, and defensive remediation via MFA and Zero Trust segmentation.</p>
+            </div>
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <div class="flex flex-wrap justify-between gap-2">
+                <strong class="text-offwhite">Autonomous Vehicle Cybersecurity &amp; Sensor-Fusion Vulnerability Research</strong>
+                <span class="font-mono text-xs text-cyber">March 2026 – May 2026</span>
+              </div>
+              <p class="mt-1">Evaluated attack surfaces across CAN bus networks, V2X communication, telematics, LiDAR spoofing, OTA updates, and adversarial perception attacks, referencing the 2015 Jeep Uconnect compromise.</p>
+            </div>
+            <div class="bg-navy-900/60 border border-navy-600/70 rounded-xl p-4 print-accent">
+              <div class="flex flex-wrap justify-between gap-2">
+                <strong class="text-offwhite">AI-Driven IT Operations &amp; Security Governance Research</strong>
+                <span class="font-mono text-xs text-cyber">April 2026 – May 2026</span>
+              </div>
+              <p class="mt-1">Examined predictive analytics, automated incident response, intelligent resource allocation, data privacy safeguards, and ethical AI risk management in enterprise SOC environments.</p>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: SKILLS (CYBERSECURITY COMPETENCIES)                           -->
+    <!-- ===================================================================== -->
+    <section id="page-skills" class="page-view" aria-labelledby="skills-heading">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyber">Cybersecurity Core Competencies</span>
+        <h1 id="skills-heading" class="text-3xl sm:text-4xl font-extrabold text-offwhite mt-1">Technical &amp; Operational Skills</h1>
+        <p class="text-base text-slateLight mt-2 max-w-3xl leading-relaxed">
+          Working in the ODU Student Security Operations Center alongside my upper-level cybersecurity coursework has shaped both my hands-on technical capabilities and the everyday operational habits required to defend enterprise networks.
+        </p>
+      </div>
+
+      <!-- 4 Core SOC Competency Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber/10 text-cyber border border-cyber/30">COMPETENCY 01</span>
+            <span class="font-mono text-xs text-slateMuted">IBM QRadar • Defender • CrowdStrike</span>
+          </div>
+          <h2 class="text-xl font-bold text-offwhite">Log Analysis &amp; SIEM Queries</h2>
+          <p class="text-sm sm:text-base text-slateLight mt-3 leading-relaxed">
+            Writing targeted queries in <strong class="text-offwhite">IBM QRadar</strong> and <strong class="text-offwhite">Microsoft Defender (KQL)</strong>, walking process execution trees in CrowdStrike Falcon EDR, and correlating authentication, network, and endpoint telemetry to confirm whether an alert represents a true intrusion or benign administrative behavior.
+          </p>
+        </article>
+
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber/10 text-cyber border border-cyber/30">COMPETENCY 02</span>
+            <span class="font-mono text-xs text-slateMuted">Root-Cause Forensics</span>
+          </div>
+          <h2 class="text-xl font-bold text-offwhite">Problem Solving &amp; Containment</h2>
+          <p class="text-sm sm:text-base text-slateLight mt-3 leading-relaxed">
+            Going beyond surface-level alert triage to reconstruct how an issue originated—tracing parent-child processes, file hashes, and network connections—and recommending practical, proportional steps to isolate affected endpoints before lateral movement occurs.
+          </p>
+        </article>
+
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-oduGold/10 text-oduGold border border-oduGold/30">COMPETENCY 03</span>
+            <span class="font-mono text-xs text-slateMuted">PagerDuty • Risk Triage</span>
+          </div>
+          <h2 class="text-xl font-bold text-offwhite">Risk-Based Alert Prioritization</h2>
+          <p class="text-sm sm:text-base text-slateLight mt-3 leading-relaxed">
+            Assisting with multiple incoming security flags during high-volume SOC shifts and systematically evaluating asset criticality, user privilege level, and indicator severity to determine which events require immediate investigation.
+          </p>
+        </article>
+
+        <article class="bg-navy-800 border border-navy-600 rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-oduGold/10 text-oduGold border border-oduGold/30">COMPETENCY 04</span>
+            <span class="font-mono text-xs text-slateMuted">Documentation &amp; Briefing</span>
+          </div>
+          <h2 class="text-xl font-bold text-offwhite">Incident Reporting &amp; Escalation</h2>
+          <p class="text-sm sm:text-base text-slateLight mt-3 leading-relaxed">
+            Writing clear, concise, evidence-backed investigation notes—documenting timestamps, hashes, command-line arguments, and disposition rationale—so senior analysts and team leads can review and act on escalations rapidly.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- Narrative Reflection on Application & Identity -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="bg-navy-800/80 border border-navy-600 rounded-2xl p-6 sm:p-7">
+          <span class="font-mono text-xs text-cyber uppercase tracking-wider">Forward Trajectory</span>
+          <h2 class="text-xl font-bold text-offwhite mt-1">Applying These Skills to Future Projects &amp; Naval Service</h2>
+          <p class="text-sm sm:text-base text-slateLight mt-3 leading-relaxed">
+            I plan to carry these structured investigation habits, disciplined log-verification workflows, and clear team communication practices directly into entry-level cybersecurity operations and my future career as a <strong class="text-offwhite">U.S. Navy Cyber Security Officer</strong>. By combining technical accuracy with mission-first accountability, I can contribute immediately to protecting organizational networks and critical infrastructure.
+          </p>
+        </article>
+
+        <article class="bg-navy-800/80 border border-oduGold/40 rounded-2xl p-6 sm:p-7">
+          <span class="font-mono text-xs text-oduGold uppercase tracking-wider">Core Narrative Takeaway</span>
+          <h2 class="text-xl font-bold text-offwhite mt-1">Calm Focus, Hands-On Analysis &amp; Work Ethic</h2>
+          <p class="text-sm sm:text-base text-slateLight mt-3 leading-relaxed">
+            The defining strength of my portfolio is the combination of <strong class="text-offwhite">hands-on log analysis experience, calm focus under pressure, and a consistent work ethic</strong>. Whether working through complex SIEM telemetry or coordinating during fast-paced shifts, I bring a reliable, down-to-earth presence ready to defend systems against real-world threats.
+          </p>
+        </article>
+      </div>
+
+      <!-- Categorized Technical Stack Matrix -->
+      <div class="mt-8 bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-offwhite mb-5">Verified Technical Tooling &amp; Environment Proficiency</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-navy-900 rounded-xl p-4 border border-navy-600/80">
+            <h3 class="font-mono text-xs uppercase text-cyber font-semibold mb-3">SIEM &amp; Endpoint Defense</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">IBM QRadar</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">CrowdStrike Falcon</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Microsoft Defender</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">KQL Hunting</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">PagerDuty</span>
+            </div>
+          </div>
+
+          <div class="bg-navy-900 rounded-xl p-4 border border-navy-600/80">
+            <h3 class="font-mono text-xs uppercase text-cyber font-semibold mb-3">Recon &amp; Threat Intel</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Nmap</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Metasploit</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">VirusTotal</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Shodan</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Netcraft / WHOIS / dig</span>
+            </div>
+          </div>
+
+          <div class="bg-navy-900 rounded-xl p-4 border border-navy-600/80">
+            <h3 class="font-mono text-xs uppercase text-cyber font-semibold mb-3">OS &amp; Virtualization</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Kali Linux</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Ubuntu Linux</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Windows 11 / Server</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Oracle VirtualBox</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Metasploitable2</span>
+            </div>
+          </div>
+
+          <div class="bg-navy-900 rounded-xl p-4 border border-navy-600/80">
+            <h3 class="font-mono text-xs uppercase text-cyber font-semibold mb-3">Languages &amp; Governance</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Bash / PowerShell</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">TCP/IP &amp; DNS</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Zero Trust &amp; MFA</span>
+              <span class="px-2.5 py-1 rounded-md bg-navy-800 text-xs text-offwhite border border-navy-600">Risk Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: IDS 493 CAPSTONE REFLECTION                                   -->
+    <!-- ===================================================================== -->
+    <section id="page-ids493" class="page-view" aria-labelledby="ids493-heading">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-oduGold">IDS 493 • Electronic Portfolio &amp; Senior Synthesis</span>
+        <h1 id="ids493-heading" class="text-3xl sm:text-4xl font-extrabold text-offwhite mt-1">
+          Bridging Cybersecurity Theory, Operations, and Interdisciplinary Practice
+        </h1>
+        <p class="text-sm sm:text-base text-slateLight mt-2">
+          Program and Course Reflection by Kiam Jackson • Old Dominion University • Fall 2026
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Essay Column -->
+        <article class="lg:col-span-8 bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-10 shadow-xl space-y-8 text-slateLight leading-relaxed">
+          
+          <!-- Section 1 -->
+          <section aria-labelledby="refl-intro">
+            <h2 id="refl-intro" class="text-xl sm:text-2xl font-bold text-offwhite border-b border-navy-600 pb-2 mb-4">
+              1. Introduction: Moving from Classroom Concepts to Operational Security
+            </h2>
+            <p class="text-base">
+              As a senior cybersecurity major at Old Dominion University, I am transitioning from academic practice work to real-world security operations. ODU's emphasis on hands-on learning and interdisciplinary problem-solving enabled me to apply technical concepts directly to live scenarios rather than relying on memorized definitions. The core skills I gained across my degree program include <strong class="text-offwhite">threat detection, log and network analysis, incident response, penetration testing, and technical communication</strong>. Learning these disciplines in a multidisciplinary environment—blending computer science and networking with cyber law, policy, and enterprise risk management—demonstrated that cybersecurity is never merely a technical configuration issue; it is fundamentally an operational and human challenge.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section aria-labelledby="refl-program">
+            <h2 id="refl-program" class="text-xl sm:text-2xl font-bold text-offwhite border-b border-navy-600 pb-2 mb-4">
+              2. Program Reflection: Overcoming Complexity in the SOC &amp; Virtual Labs
+            </h2>
+            <p class="text-base mb-4">
+              My most impactful learning experience at ODU comes from serving as a Student Security Analyst in the <strong class="text-offwhite">ODU Student Security Operations Center (SOC)</strong>. Beyond classroom lectures, I actively triage live enterprise alerts using tools such as <strong class="text-cyber">IBM QRadar, CrowdStrike Falcon, Microsoft Defender, and PagerDuty</strong>. Walking process execution trees, verifying suspicious hashes and URLs, and writing KQL hunting queries gave me firsthand experience with real security events and showed how disciplined investigation prevents minor anomalies from escalating into full breaches.
+            </p>
+            <p class="text-base mb-4">
+              However, that transition came with a steep learning curve. Enterprise SIEM platforms like IBM QRadar initially challenged me with high volumes of log sources, correlation rules, and alert sprawl. Similarly, building isolated virtualization environments—such as configuring Kali Linux and Metasploitable2 inside Oracle VirtualBox to practice reconnaissance and vulnerability scanning—required persistent trial-and-error troubleshooting of host-only network adapters and command-line syntax. I worked through these obstacles through deliberate, hands-on repetition: breaking down unfamiliar tools, following repeatable triage workflows, validating findings inside controlled virtual machines, and steadily building operational confidence.
+            </p>
+            <p class="text-base">
+              My foundational courses provided the mental models needed to succeed in the SOC. In my networking, Linux administration, and ethical hacking classes, I learned how protocols behave under normal conditions, giving me the analytical baseline needed to recognize malicious deviations in network traffic. Other artifacts in this portfolio—including my junior and senior research projects and my resume—illustrate how classroom lessons in authentication, network analysis, and alert triage translate into measurable operational outcomes.
+            </p>
+          </section>
+
+          <!-- Section 3 -->
+          <section aria-labelledby="refl-ids493">
+            <h2 id="refl-ids493" class="text-xl sm:text-2xl font-bold text-offwhite border-b border-navy-600 pb-2 mb-4">
+              3. IDS 493 Reflection: Purposeful Curation &amp; Interdisciplinary Storytelling
+            </h2>
+            <p class="text-base mb-4">
+              IDS 493 serves as a senior synthesis experience and a bridge from university coursework to career readiness. Rather than focusing on a single technical subject, the course challenges students to collect, organize, and reflect on their academic growth inside a cohesive electronic portfolio. Within this framework, my ePortfolio functions simultaneously as a <strong class="text-offwhite">showcase portfolio</strong> demonstrating job-ready capabilities to recruiters and Navy selection boards, a <strong class="text-offwhite">learning portfolio</strong> documenting iterative skill development, and an <strong class="text-offwhite">assessment portfolio</strong> communicating program competencies to ODU faculty.
+            </p>
+            <p class="text-base mb-4">
+              My primary goal in IDS 493 was to organize my work with intention and translate technical lab metrics into clear narratives accessible to both technical and non-technical audiences. Recognizing that employers increasingly use portfolios to verify practical competencies pushed me to evaluate how each artifact proves real-world capability. The element I am most proud of is the cohesive narrative connecting my artifacts—showing how command-line exercises, SOC incident workups, and breach case studies build upon one another. If a reviewer visits only one page, my <a href="#resume" data-route="resume" class="text-cyber underline hover:text-offwhite">Resume</a> and <a href="#course-cyse368" data-route="course-cyse368" class="text-cyber underline hover:text-offwhite">SOC Case Study</a> best capture my ability to investigate complex alerts, verify evidence, and communicate clearly under pressure.
+            </p>
+            <p class="text-base">
+              The greatest challenge in building this ePortfolio was presenting dense cybersecurity artifacts without overwhelming visitors with raw terminal outputs or fragmented screenshots. To solve this, I structured each course page around clear competencies and added structured context blocks—outlining the problem, analytical approach, and defensive outcome—alongside interactive artifact readers. Looking ahead, I plan to expand these pages with short recorded video walkthroughs of my virtual lab workflows to make technical demonstrations even more engaging for prospective employers.
+            </p>
+          </section>
+
+          <!-- Section 4 -->
+          <section aria-labelledby="refl-conclusion">
+            <h2 id="refl-conclusion" class="text-xl sm:text-2xl font-bold text-offwhite border-b border-navy-600 pb-2 mb-4">
+              4. Conclusion: An Interdisciplinary Mindset for Cyber Defense
+            </h2>
+            <p class="text-base">
+              Combining live SOC operations with interdisciplinary coursework has given me a holistic perspective on information security. Technical controls are essential, yet they are rarely sufficient on their own; understanding people, organizational policy, compliance, and clear communication is just as critical as writing a detection rule or hardening a server. Together, my risk management research, live alert investigations, and technical labs have prepared me to understand how every layer of an organization interacts during a security incident.
+            </p>
+          </section>
+
+        </article>
+
+        <!-- Right Sidebar: Competency & Portfolio Map -->
+        <aside class="lg:col-span-4 space-y-6">
+          <div class="bg-navy-800 border border-cyber/40 rounded-2xl p-6 shadow-lg">
+            <span class="font-mono text-xs text-cyber uppercase">Synthesis Highlights</span>
+            <h3 class="text-lg font-bold text-offwhite mt-1 mb-3">Three Pillars of This Portfolio</h3>
+            <ul class="space-y-3 text-sm text-slateLight">
+              <li class="p-3 rounded-xl bg-navy-900 border border-navy-600">
+                <strong class="text-offwhite block">1. Showcase Portfolio</strong>
+                Demonstrates career readiness for SOC analyst roles and U.S. Navy Cyber Officer candidacy.
+              </li>
+              <li class="p-3 rounded-xl bg-navy-900 border border-navy-600">
+                <strong class="text-offwhite block">2. Learning Portfolio</strong>
+                Documents progression from initial SIEM/VirtualBox troubleshooting to confident incident triage.
+              </li>
+              <li class="p-3 rounded-xl bg-navy-900 border border-navy-600">
+                <strong class="text-offwhite block">3. Assessment Portfolio</strong>
+                Aligns 5+ ODU courses with interdisciplinary communication and ethical risk analysis.
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-navy-800 border border-navy-600 rounded-2xl p-6">
+            <h3 class="text-base font-bold text-offwhite mb-3">Referenced Artifacts in Reflection</h3>
+            <div class="space-y-2.5 text-sm">
+              <a href="#course-cs462" data-route="course-cs462" class="block p-3 rounded-xl bg-navy-900 hover:border-cyber border border-navy-600 transition-colors">
+                <span class="font-mono text-xs text-oduGold block">CS 462 Capstone</span>
+                <span class="text-offwhite font-medium">Change Healthcare Ransomware Analysis</span>
+              </a>
+              <a href="#course-cyse368" data-route="course-cyse368" class="block p-3 rounded-xl bg-navy-900 hover:border-cyber border border-navy-600 transition-colors">
+                <span class="font-mono text-xs text-cyber block">CYSE 368 Experiential</span>
+                <span class="text-offwhite font-medium">ODU Student SOC Triage &amp; Process Trees</span>
+              </a>
+              <a href="#course-cyse406" data-route="course-cyse406" class="block p-3 rounded-xl bg-navy-900 hover:border-cyber border border-navy-600 transition-colors">
+                <span class="font-mono text-xs text-cyber block">CYSE 406 Lab</span>
+                <span class="text-offwhite font-medium">Kali Linux &amp; Metasploitable2 Recon Lab</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: COURSES & EXPERIENCES OVERVIEW (5 REQUIRED COURSES)           -->
+    <!-- ===================================================================== -->
+    <section id="page-courses" class="page-view" aria-labelledby="courses-heading">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyber">Academic &amp; Experiential Evidence (5 Courses)</span>
+        <h1 id="courses-heading" class="text-3xl sm:text-4xl font-extrabold text-offwhite mt-1">Courses, Labs &amp; Research Artifacts</h1>
+        <p class="text-base text-slateLight mt-2 max-w-3xl leading-relaxed">
+          Each course page below includes an introductory overview, a reflection on the technical and interdisciplinary skills practiced, and a <strong class="text-offwhite">complete embedded artifact</strong> you can read directly in your browser without downloading external files.
+        </p>
+      </div>
+
+      <!-- Quick Course Sub-Nav Pills -->
+      <div class="flex flex-wrap gap-2 mb-8" role="navigation" aria-label="Course Quick Jump">
+        <a href="#course-cs462" data-route="course-cs462" class="px-3.5 py-2 rounded-lg bg-navy-800 border border-oduGold/50 text-xs font-mono text-oduGold hover:bg-oduGold hover:text-navy-900 transition-colors">01. CS 462 (Cybersecurity Fundamentals)</a>
+        <a href="#course-cyse368" data-route="course-cyse368" class="px-3.5 py-2 rounded-lg bg-navy-800 border border-navy-600 text-xs font-mono text-offwhite hover:border-cyber hover:text-cyber transition-colors">02. CYSE 368 (ODU Student SOC)</a>
+        <a href="#course-cyse406" data-route="course-cyse406" class="px-3.5 py-2 rounded-lg bg-navy-800 border border-navy-600 text-xs font-mono text-offwhite hover:border-cyber hover:text-cyber transition-colors">03. CYSE 406 (Ethical Hacking Lab)</a>
+        <a href="#course-cyse495" data-route="course-cyse495" class="px-3.5 py-2 rounded-lg bg-navy-800 border border-navy-600 text-xs font-mono text-offwhite hover:border-cyber hover:text-cyber transition-colors">04. CYSE 495 (Autonomous Vehicles)</a>
+        <a href="#course-it450" data-route="course-it450" class="px-3.5 py-2 rounded-lg bg-navy-800 border border-navy-600 text-xs font-mono text-offwhite hover:border-cyber hover:text-cyber transition-colors">05. IT 450 (AI-Driven IT Operations)</a>
+      </div>
+
+      <!-- 5 Course Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Card 1: CS 462 -->
+        <article class="bg-navy-800 border border-oduGold/50 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-oduGold/15 text-oduGold border border-oduGold/30">COURSE 01 • SPRING 2026</span>
+              <span class="font-mono text-xs text-slateMuted">Prof. Zehra • ODU</span>
+            </div>
+            <h2 class="text-xl font-bold text-offwhite">CS 462: Cybersecurity Fundamentals</h2>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Capstone case study analyzing the February 2024 <strong class="text-offwhite">Change Healthcare Ransomware Attack (ALPHV/BlackCat)</strong>, examining single-factor credential compromise, lateral movement, impact on 190M+ medical records, and Zero Trust defense-in-depth recommendations.
+            </p>
+            <div class="mt-4 p-3 rounded-xl bg-navy-900 border border-navy-600 text-xs text-slateLight">
+              <strong class="text-cyber font-mono block mb-0.5">INCLUDED ARTIFACT:</strong>
+              Capstone Research Paper &amp; Annotated Bibliography (Full In-Page Reader)
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="#course-cs462" data-route="course-cs462" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-oduGold text-navy-900 font-bold text-xs sm:text-sm hover:bg-oduGold/90 transition-colors">
+              <span>Open Full Course Page &amp; Paper</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: CYSE 368 -->
+        <article class="bg-navy-800 border border-navy-600 hover:border-cyber/60 rounded-2xl p-6 shadow-xl flex flex-col justify-between transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber/10 text-cyber border border-cyber/30">COURSE 02 • FALL 2026</span>
+              <span class="font-mono text-xs text-slateMuted">Experiential SOC • ODU</span>
+            </div>
+            <h2 class="text-xl font-bold text-offwhite">CYSE 368: ODU Student SOC Operations</h2>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Applied enterprise threat monitoring and alert triage inside the ODU Student Security Operations Center using <strong class="text-offwhite">CrowdStrike Falcon, IBM QRadar, Microsoft Defender (KQL), and PagerDuty</strong> to investigate process trees and verify file hashes.
+            </p>
+            <div class="mt-4 p-3 rounded-xl bg-navy-900 border border-navy-600 text-xs text-slateLight">
+              <strong class="text-cyber font-mono block mb-0.5">INCLUDED ARTIFACT:</strong>
+              Sanitized SOC Alert Triage &amp; EDR Process-Tree Investigation Report
+            </div>
+          </div>
+          <div class="mt-5">
+            <a href="#course-cyse368" data-route="course-cyse368" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyber/15 text-cyber border border-cyber/40 font-semibold text-xs sm:text-sm hover:bg-cyber hover:text-navy-900 transition-colors">
+              <span>Open Full Course Page &amp; Artifact</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: CYSE 406 -->
+        <article class="bg-navy-800 border border-navy-600 hover:border-cyber/60 rounded-2xl p-6 shadow-xl flex flex-col justify-between transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber/10 text-cyber border border-cyber/30">COURSE 03 • FALL 2026</span>
+              <span class="font-mono text-xs text-slateMuted">Offensive Security Lab</span>
+            </div>
+            <h2 class="text-xl font-bold text-offwhite">CYSE 406: Ethical Hacking &amp; Penetration Testing</h2>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Controlled reconnaissance, enumeration, and vulnerability exploitation inside isolated <strong class="text-offwhite">Kali Linux and Metasploitable2</strong> VirtualBox environments using Nmap, Shodan, WHOIS, Netcraft, dig, and Metasploit Framework.
+            </p>
+            <div class="mt-4 p-3 rounded-xl bg-navy-900 border border-navy-600 text-xs text-slateLight">
+              <strong class="text-cyber font-mono block mb-0.5">INCLUDED ARTIFACT:</strong>
+              Active Reconnaissance &amp; Vulnerability Exploitation Lab Report
+            </div>
+          </div>
+          <div class="mt-5">
+            <a href="#course-cyse406" data-route="course-cyse406" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyber/15 text-cyber border border-cyber/40 font-semibold text-xs sm:text-sm hover:bg-cyber hover:text-navy-900 transition-colors">
+              <span>Open Full Course Page &amp; Artifact</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4: CYSE 495 -->
+        <article class="bg-navy-800 border border-navy-600 hover:border-cyber/60 rounded-2xl p-6 shadow-xl flex flex-col justify-between transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber/10 text-cyber border border-cyber/30">COURSE 04 • SPRING 2026</span>
+              <span class="font-mono text-xs text-slateMuted">Cyber-Physical Systems</span>
+            </div>
+            <h2 class="text-xl font-bold text-offwhite">CYSE 495: Autonomous Vehicle Cybersecurity</h2>
+            <p class="text-sm text-slateLight mt-2 leading-relaxed">
+              Research investigation into cyber-physical vulnerabilities across connected vehicles, including <strong class="text-offwhite">CAN bus injection, V2X protocols, LiDAR spoofing, OTA firmware updates</strong>, and lessons from the 2015 Jeep Uconnect compromise.
+            </p>
+            <div class="mt-4 p-3 rounded-xl bg-navy-900 border border-navy-600 text-xs text-slateLight">
+              <strong class="text-cyber font-mono block mb-0.5">INCLUDED ARTIFACT:</strong>
+              Connected &amp; Autonomous Vehicle Threat Landscape Research Brief
+            </div>
+          </div>
+          <div class="mt-5">
+            <a href="#course-cyse495" data-route="course-cyse495" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyber/15 text-cyber border border-cyber/40 font-semibold text-xs sm:text-sm hover:bg-cyber hover:text-navy-900 transition-colors">
+              <span>Open Full Course Page &amp; Artifact</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 5: IT 450 -->
+        <article class="bg-navy-800 border border-navy-600 hover:border-cyber/60 rounded-2xl p-6 shadow-xl flex flex-col justify-between transition-colors md:col-span-2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber/10 text-cyber border border-cyber/30">COURSE 05 • SPRING 2026</span>
+                <span class="font-mono text-xs text-slateMuted">Enterprise Security Governance</span>
+              </div>
+              <h2 class="text-xl font-bold text-offwhite">IT 450: AI-Driven IT Operations &amp; Security Governance</h2>
+              <p class="text-sm text-slateLight mt-2 leading-relaxed">
+                Interdisciplinary evaluation of artificial intelligence in enterprise IT and security operations, examining <strong class="text-offwhite">predictive analytics, automated incident response (SOAR), resource optimization, data privacy</strong>, and ethical AI risk management.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <div class="p-3 rounded-xl bg-navy-900 border border-navy-600 text-xs text-slateLight">
+                <strong class="text-cyber font-mono block mb-0.5">INCLUDED ARTIFACT:</strong>
+                AIOps Security Architecture &amp; Ethical Governance Policy Paper
+              </div>
+              <a href="#course-it450" data-route="course-it450" class="inline-flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-lg bg-cyber/15 text-cyber border border-cyber/40 font-semibold text-xs sm:text-sm hover:bg-cyber hover:text-navy-900 transition-colors">
+                <span>Open Full Course Page &amp; Artifact</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SUBPAGE 5.1: CS 462 (USER'S EXACT MODEL + EMBEDDED FULL PAPER)        -->
+    <!-- ===================================================================== -->
+    <section id="page-course-cs462" class="page-view" aria-labelledby="cs462-heading">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-slateMuted">
+        <a href="#courses" data-route="courses" class="text-cyber hover:underline">← All Courses</a>
+        <span>/</span>
+        <span class="text-offwhite">CS 462: Cybersecurity Fundamentals</span>
+      </nav>
+
+      <div class="bg-navy-800 border border-oduGold/50 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="border-b border-navy-600 pb-6">
+          <span class="font-mono text-xs uppercase tracking-wider text-oduGold">Spring 2026 • Old Dominion University • Prof. Zehra</span>
+          <h1 id="cs462-heading" class="text-2xl sm:text-4xl font-extrabold text-offwhite mt-1">
+            CS 462: Cybersecurity Fundamentals
+          </h1>
+          <p class="text-sm sm:text-base text-cyber font-medium mt-1">
+            Capstone Case Study: "The Change Healthcare Ransomware Attack: How One Breach Was Able to Disrupt the Care of Americans"
+          </p>
+        </div>
+
+        <!-- 1. Course & Project Overview -->
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Course &amp; Project Overview</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            In Spring 2026, I completed <strong class="text-offwhite">CS 462: Cybersecurity Fundamentals</strong> with Professor Zehra at Old Dominion University, a course dedicated to familiarizing students with core security concepts, modern threat landscapes, enterprise risk management fundamentals, and authentication controls. What I learned from this course is best illustrated in my capstone research project, <strong class="text-offwhite">"The Change Healthcare Ransomware Attack: How One Breach Was Able to Disrupt the Care of Americans,"</strong> completed in May 2026. The study examined the February 2024 ransomware attack launched by <strong class="text-offwhite">ALPHV/BlackCat</strong> against Change Healthcare—a UnitedHealth Group subsidiary and one of the largest healthcare clearinghouses in the United States, processing roughly 15 billion healthcare transactions annually and touching one in three patient medical records.
+          </p>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            This project connected classroom principles of identity management and defense-in-depth to real-world national consequences. Specifically, my research traced how attackers leveraged stolen credentials on a poorly protected external Citrix remote-access server lacking <strong class="text-cyber">multifactor authentication (MFA)</strong>, moved laterally across enterprise networks, exfiltrated protected health information (PHI) belonging to more than 190 million individuals, and caused severe billing and prescription disruptions for clinics, hospitals, and pharmacies nationwide.
+          </p>
+        </div>
+
+        <!-- 2. Skills & Values Practiced -->
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Skills &amp; Values Practiced</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Conducting this breach review reinforced two of the most critical traits I have intentionally developed throughout my cybersecurity path: <strong class="text-offwhite">adaptability and attention to detail</strong>. Analyzing a multi-stage ransomware intrusion—cross-referencing threat intelligence advisories and regulatory filings to reconstruct attack vectors such as the abuse of valid administrative tools like PowerShell and Active Directory, and evaluating them against hardened controls including least privilege, network segmentation, and immutable offline backups—required rigorous analytical precision.
+          </p>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            At the same time, translating a technical failure in identity and access management into nationwide financial and patient-care crises sharpened my ability to connect technical vulnerabilities to clear operational and mission risk. This discipline—tracing root causes to strengthen the resilience of critical networks—forms the foundation for my goal of serving as a <strong class="text-oduGold">U.S. Navy Cyber Security Officer</strong>.
+          </p>
+        </div>
+
+        <!-- 3. Portfolio Evidence & Embedded Artifact -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-offwhite">Portfolio Evidence &amp; Embedded Artifact</h2>
+              <p class="text-sm text-slateLight mt-1">
+                Read the complete research paper and annotated bibliography directly below without needing to download an external file.
+              </p>
+            </div>
+            <button type="button" onclick="openArtifactModal('cs462')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-oduGold text-navy-900 font-bold text-xs sm:text-sm hover:bg-oduGold/90 transition-colors shrink-0">
+              <span>Expand Full-Screen Reader</span>
+            </button>
+          </div>
+
+          <!-- Embedded In-Page Document Viewer -->
+          <div class="bg-navy-900 border border-navy-600 rounded-xl p-5 sm:p-7 space-y-5 max-h-[34rem] overflow-y-auto" role="region" aria-label="Embedded Research Paper: The Change Healthcare Ransomware Attack">
+            <div class="border-b border-navy-600 pb-4">
+              <span class="font-mono text-xs text-cyber uppercase">ARTIFACT • CAPSTONE RESEARCH PAPER (MAY 2026)</span>
+              <h3 class="text-lg sm:text-xl font-bold text-offwhite mt-1">
+                The Change Healthcare Ransomware Attack: How One Breach Was Able to Disrupt the Care of Americans
+              </h3>
+              <p class="text-xs font-mono text-slateMuted mt-1">Author: Kiam Jackson • Course: CS 462 (Old Dominion University) • Instructor: Prof. Zehra</p>
+            </div>
+
+            <div class="space-y-4 text-sm text-slateLight leading-relaxed">
+              <div>
+                <h4 class="font-bold text-offwhite uppercase text-xs font-mono tracking-wider text-cyber mb-1">1. Executive Summary &amp; Sector Impact</h4>
+                <p>
+                  In February 2024, the ALPHV/BlackCat ransomware-as-a-service (RaaS) affiliate group executed one of the most consequential cyberattacks in U.S. healthcare history against Change Healthcare, a technology subsidiary of UnitedHealth Group. Because Change Healthcare acts as a central clearinghouse connecting payers, pharmacies, and medical providers—processing approximately 15 billion claims annually—the emergency shutdown of its IT systems halted prescription fulfillment, delayed insurance reimbursements, and disrupted patient care across thousands of clinics nationwide, exposing sensitive records of over 190 million Americans.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-offwhite uppercase text-xs font-mono tracking-wider text-cyber mb-1">2. Attack Vector &amp; Kill Chain Reconstruction</h4>
+                <ul class="list-disc list-inside space-y-1.5">
+                  <li><strong class="text-offwhite">Initial Access (Single-Factor Exposure):</strong> Threat actors compromised valid credentials and authenticated into an internet-facing Citrix remote-access portal that did not have Multifactor Authentication (MFA) enforced.</li>
+                  <li><strong class="text-offwhite">Discovery &amp; Lateral Movement:</strong> Utilizing living-off-the-land binaries (LOLBins), PowerShell, and Active Directory enumeration, attackers escalated privileges and traversed poorly segmented internal environments for nine days prior to ransomware deployment.</li>
+                  <li><strong class="text-offwhite">Data Exfiltration &amp; Encryption:</strong> Over 6 terabytes of sensitive patient and financial records were exfiltrated before payload execution crippled core clearinghouse infrastructure.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-offwhite uppercase text-xs font-mono tracking-wider text-cyber mb-1">3. Structured Defense-in-Depth Recommendations</h4>
+                <ul class="list-disc list-inside space-y-1.5">
+                  <li><strong class="text-offwhite">Universal Phishing-Resistant MFA:</strong> Enforce FIDO2/WebAuthn or hardware-token MFA across all external gateways, VPNs, Citrix portals, and administrative accounts with zero legacy exceptions.</li>
+                  <li><strong class="text-offwhite">Zero Trust Micro-Segmentation:</strong> Isolate high-value clearinghouse databases and Active Directory tier-0 assets from general corporate networks to prevent post-compromise lateral movement.</li>
+                  <li><strong class="text-offwhite">Immutable Offline Backups &amp; Third-Party Resilience:</strong> Maintain air-gapped, immutable backups tested via quarterly tabletop exercises and establish redundant clearinghouse failover paths for critical healthcare infrastructure.</li>
+                </ul>
+              </div>
+
+              <div class="pt-3 border-t border-navy-600/80">
+                <h4 class="font-bold text-offwhite uppercase text-xs font-mono tracking-wider text-oduGold mb-2">4. Selected Annotated Bibliography</h4>
+                <ul class="space-y-2 text-xs text-slateMuted">
+                  <li><strong class="text-slateLight">U.S. Department of Health and Human Services (HHS) OCR (2024).</strong> <em>Change Healthcare Cybersecurity Incident Portal &amp; HIPAA Breach Reporting Updates.</em> Used to verify patient record impact metrics (190M+) and regulatory response timelines.</li>
+                  <li><strong class="text-slateLight">CISA &amp; FBI Joint Cybersecurity Advisory AA23-353A (Updated 2024).</strong> <em>#StopRansomware: ALPHV BlackCat.</em> Referenced to map adversary TTPs, credential harvesting, and lateral movement indicators.</li>
+                  <li><strong class="text-slateLight">UnitedHealth Group Congressional Testimony (May 2024).</strong> Used to analyze root-cause authentication gaps on legacy Citrix infrastructure and post-incident Zero Trust remediation investments.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Navigation Footer -->
+        <div class="pt-4 border-t border-navy-600 flex flex-wrap justify-between gap-3">
+          <a href="#courses" data-route="courses" class="px-4 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-slateLight hover:text-cyber">← Back to All Courses</a>
+          <a href="#course-cyse368" data-route="course-cyse368" class="px-4 py-2 rounded-lg bg-cyber/15 border border-cyber/40 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900">Next Course: CYSE 368 (ODU Student SOC) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SUBPAGE 5.2: CYSE 368 (ODU STUDENT SOC EXPERIENTIAL LEARNING)         -->
+    <!-- ===================================================================== -->
+    <section id="page-course-cyse368" class="page-view" aria-labelledby="cyse368-heading">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-slateMuted">
+        <a href="#courses" data-route="courses" class="text-cyber hover:underline">← All Courses</a>
+        <span>/</span>
+        <span class="text-offwhite">CYSE 368: ODU Student SOC Operations</span>
+      </nav>
+
+      <div class="bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="border-b border-navy-600 pb-6">
+          <span class="font-mono text-xs uppercase tracking-wider text-cyber">Fall 2026 • Old Dominion University • Experiential Security Operations</span>
+          <h1 id="cyse368-heading" class="text-2xl sm:text-4xl font-extrabold text-offwhite mt-1">
+            CYSE 368: ODU Student Security Operations Center (SOC)
+          </h1>
+          <p class="text-sm sm:text-base text-oduGold font-medium mt-1">
+            Applied Artifact: Enterprise EDR Process-Tree Investigation &amp; False-Positive Disposition Case Study
+          </p>
+        </div>
+
+        <!-- 1. Course & Project Overview -->
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Experience &amp; Operational Overview</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Through my experiential work in the <strong class="text-offwhite">ODU Student Security Operations Center (SOC)</strong>, I transitioned from simulated classroom exercises to defending a live university enterprise network. Working alongside peer analysts and full-time security engineers, I monitor real-time telemetry across <strong class="text-cyber">CrowdStrike Falcon, IBM QRadar, Microsoft Defender, and PagerDuty</strong>. My primary responsibility is triaging incoming behavioral Indicators of Attack (IOAs), investigating suspicious command-line executions, validating file hashes, and executing KQL hunting queries to determine whether alerts represent genuine intrusions or legitimate academic software activity.
+          </p>
+        </div>
+
+        <!-- 2. Skills & Values Practiced -->
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Skills &amp; Values Practiced</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Live SOC triage taught me that effective incident response depends on <strong class="text-offwhite">methodical evidence verification and disciplined restraint</strong>. Closing a true positive prematurely risks a breach, while escalating every benign administrative script creates alert fatigue. By walking parent-child process trees from <code class="font-mono text-xs text-cyber bg-navy-900 px-1.5 py-0.5 rounded">winlogon.exe</code> down to application child processes, verifying SHA256/MD5 hashes in VirusTotal, and inspecting full command-line arguments, I learned to make defensible, evidence-backed triage decisions under time pressure.
+          </p>
+        </div>
+
+        <!-- 3. Embedded Artifact -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-offwhite">Portfolio Evidence &amp; Sanitized Investigation Workup</h2>
+              <p class="text-sm text-slateLight mt-1">Sanitized SOC triage report demonstrating CrowdStrike Falcon process-tree analysis and QRadar/Defender correlation.</p>
+            </div>
+            <button type="button" onclick="openArtifactModal('cyse368')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyber text-navy-900 font-bold text-xs sm:text-sm hover:bg-cyber/90 transition-colors shrink-0">
+              <span>Expand Full-Screen Report</span>
+            </button>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-600 rounded-xl p-5 sm:p-7 space-y-4 text-sm text-slateLight leading-relaxed">
+            <div class="border-b border-navy-600 pb-3 flex flex-wrap justify-between gap-2">
+              <div>
+                <span class="font-mono text-xs text-cyber uppercase">ARTIFACT • SANITIZED SOC TRIAGE WORKUP</span>
+                <h3 class="text-lg font-bold text-offwhite mt-0.5">IOA Investigation: Office-Adjacent Command-Line Execution</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cyber/10 border border-cyber/40 font-mono text-xs text-cyber self-start">DISPOSITION: BENIGN / FALSE POSITIVE</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-navy-800/80 p-4 rounded-lg border border-navy-600 font-mono text-xs">
+              <div><span class="text-slateMuted block">DETECTION SOURCE:</span> <span class="text-offwhite">CrowdStrike Falcon EDR / PagerDuty</span></div>
+              <div><span class="text-slateMuted block">TRIGGERING BEHAVIOR:</span> <span class="text-offwhite">WINWORD.EXE → Add-in → cmd.exe</span></div>
+              <div><span class="text-slateMuted block">HASH VERIFICATION:</span> <span class="text-cyber">0/72 Malicious on VirusTotal (Native Binary)</span></div>
+              <div><span class="text-slateMuted block">CORRELATION TOOLS:</span> <span class="text-offwhite">IBM QRadar SIEM &amp; Defender KQL</span></div>
+            </div>
+
+            <div>
+              <h4 class="font-mono text-xs uppercase text-cyber font-bold mb-1">Analytical Methodology &amp; Findings</h4>
+              <ol class="list-decimal list-inside space-y-1.5">
+                <li><strong class="text-offwhite">Process Tree Reconstruction:</strong> Traced execution from <code class="text-xs font-mono text-cyber">explorer.exe → WINWORD.EXE</code> opening a research manuscript (<code class="text-xs font-mono">*.docx</code>), which invoked a legitimate academic citation add-in (<code class="text-xs font-mono">Paperpile.exe</code>) spawning <code class="text-xs font-mono">cmd.exe</code>.</li>
+                <li><strong class="text-offwhite">Binary &amp; Signature Validation:</strong> Checked SHA256 and MD5 hashes in VirusTotal. Confirmed native Windows binaries were clean and verified that unsigned helper DLLs belonged to the legitimate vendor package inside <code class="text-xs font-mono">%LocalAppData%</code>.</li>
+                <li><strong class="text-offwhite">Command-Line &amp; Network Inspection:</strong> Inspected full CLI arguments (<code class="text-xs font-mono">ConvertTo-Json -Compress</code>) and queried IBM QRadar &amp; Microsoft Defender KQL logs to verify zero external C2 beacons, encoded PowerShell payloads, or lateral movement.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-navy-600 flex flex-wrap justify-between gap-3">
+          <a href="#course-cs462" data-route="course-cs462" class="px-4 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-slateLight hover:text-cyber">← Previous: CS 462</a>
+          <a href="#course-cyse406" data-route="course-cyse406" class="px-4 py-2 rounded-lg bg-cyber/15 border border-cyber/40 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900">Next Course: CYSE 406 (Ethical Hacking Lab) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SUBPAGE 5.3: CYSE 406 (ETHICAL HACKING & PENETRATION TESTING LAB)     -->
+    <!-- ===================================================================== -->
+    <section id="page-course-cyse406" class="page-view" aria-labelledby="cyse406-heading">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-slateMuted">
+        <a href="#courses" data-route="courses" class="text-cyber hover:underline">← All Courses</a>
+        <span>/</span>
+        <span class="text-offwhite">CYSE 406: Ethical Hacking &amp; Penetration Testing</span>
+      </nav>
+
+      <div class="bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="border-b border-navy-600 pb-6">
+          <span class="font-mono text-xs uppercase tracking-wider text-cyber">Fall 2026 • Old Dominion University • Offensive Security Lab</span>
+          <h1 id="cyse406-heading" class="text-2xl sm:text-4xl font-extrabold text-offwhite mt-1">
+            CYSE 406: Ethical Hacking &amp; Penetration Testing
+          </h1>
+          <p class="text-sm sm:text-base text-oduGold font-medium mt-1">
+            Lab Artifact: Passive/Active Reconnaissance &amp; Controlled Exploitation Report (Kali Linux &amp; Metasploitable2)
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Course &amp; Lab Overview</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            In <strong class="text-offwhite">CYSE 406: Ethical Hacking &amp; Penetration Testing</strong>, I examined adversary methodologies across the full penetration testing lifecycle—from passive OSINT gathering and active port enumeration to vulnerability validation and remediation reporting. Inside an isolated host-only <strong class="text-cyber">Oracle VirtualBox</strong> network pairing <strong class="text-offwhite">Kali Linux</strong> with a vulnerable <strong class="text-offwhite">Metasploitable2</strong> target, I conducted structured reconnaissance using <code class="font-mono text-xs text-cyber">Nmap</code>, <code class="font-mono text-xs text-cyber">dig</code>, <code class="font-mono text-xs text-cyber">WHOIS</code>, Shodan, Netcraft, and the Metasploit Framework.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Skills &amp; Values Practiced</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Understanding how an attacker enumerates exposed services directly strengthened my defensive instincts as a SOC analyst. Troubleshooting VirtualBox host-only networking and refining Nmap NSE scripts built technical persistence, while documenting each exploit path with clear remediation guidance reinforced <strong class="text-offwhite">ethical responsibility and authorization boundaries</strong>.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-offwhite">Portfolio Evidence &amp; Lab Methodology Artifact</h2>
+              <p class="text-sm text-slateLight mt-1">Structured lab report summarizing reconnaissance commands, vulnerability findings, and hardening controls.</p>
+            </div>
+            <button type="button" onclick="openArtifactModal('cyse406')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyber text-navy-900 font-bold text-xs sm:text-sm hover:bg-cyber/90 transition-colors shrink-0">
+              <span>Expand Full-Screen Lab Report</span>
+            </button>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-600 rounded-xl p-5 sm:p-7 space-y-4 text-sm text-slateLight leading-relaxed">
+            <div class="border-b border-navy-600 pb-3">
+              <span class="font-mono text-xs text-cyber uppercase">ARTIFACT • PENETRATION TESTING LAB REPORT</span>
+              <h3 class="text-lg font-bold text-offwhite mt-0.5">Reconnaissance &amp; Vulnerability Validation on Isolated Linux Targets</h3>
+            </div>
+            <div class="bg-navy-950 border border-navy-600 rounded-lg p-4 font-mono text-xs text-cyber overflow-x-auto">
+              <p class="text-slateMuted mb-1"># Representative Enumeration Workflow Executed in Kali Linux Lab</p>
+              <p>$ nmap -sC -sV -O -p- 192.168.56.102 -oA metasploitable_full_scan</p>
+              <p>$ dig +nocmd example.org ANY +noall +answer &amp;&amp; whois example.org</p>
+            </div>
+            <ul class="list-disc list-inside space-y-1.5">
+              <li><strong class="text-offwhite">Phase 1 — Passive &amp; Active Reconnaissance:</strong> Correlated DNS records (<code class="font-mono text-xs">dig</code>), domain registration data (<code class="font-mono text-xs">WHOIS</code>), web stack fingerprinting (Netcraft), and service banners via Nmap version detection.</li>
+              <li><strong class="text-offwhite">Phase 2 — Vulnerability Analysis:</strong> Identified outdated service daemons (including vsftpd 2.3.4 and unpatched Samba/RPC services) and mapped findings to CVEs and CVSS severity scores.</li>
+              <li><strong class="text-offwhite">Phase 3 — Remediation &amp; Blue-Team Takeaways:</strong> Recommended disabling legacy plaintext services, enforcing host-based firewall rules, applying patch management baselines, and monitoring anomalous SMB/FTP authentication spikes in QRadar.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-navy-600 flex flex-wrap justify-between gap-3">
+          <a href="#course-cyse368" data-route="course-cyse368" class="px-4 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-slateLight hover:text-cyber">← Previous: CYSE 368</a>
+          <a href="#course-cyse495" data-route="course-cyse495" class="px-4 py-2 rounded-lg bg-cyber/15 border border-cyber/40 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900">Next Course: CYSE 495 (Autonomous Vehicles) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SUBPAGE 5.4: CYSE 495 (AUTONOMOUS VEHICLE CYBERSECURITY)              -->
+    <!-- ===================================================================== -->
+    <section id="page-course-cyse495" class="page-view" aria-labelledby="cyse495-heading">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-slateMuted">
+        <a href="#courses" data-route="courses" class="text-cyber hover:underline">← All Courses</a>
+        <span>/</span>
+        <span class="text-offwhite">CYSE 495: Autonomous Vehicle Cybersecurity</span>
+      </nav>
+
+      <div class="bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="border-b border-navy-600 pb-6">
+          <span class="font-mono text-xs uppercase tracking-wider text-cyber">Spring 2026 • Old Dominion University • Cyber-Physical Security</span>
+          <h1 id="cyse495-heading" class="text-2xl sm:text-4xl font-extrabold text-offwhite mt-1">
+            CYSE 495: Autonomous &amp; Connected Vehicle Cybersecurity
+          </h1>
+          <p class="text-sm sm:text-base text-oduGold font-medium mt-1">
+            Research Artifact: Attack Surface Analysis of CAN Bus, V2X Communications &amp; Sensor-Fusion Architectures
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Course &amp; Research Overview</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Completed between March and May 2026, this research project investigated emerging cybersecurity vulnerabilities in <strong class="text-offwhite">autonomous and connected vehicle ecosystems</strong>. Modern vehicles operate as distributed cyber-physical networks integrating internal Controller Area Network (CAN) buses, cellular telematics, Vehicle-to-Everything (V2X) wireless links, Over-the-Air (OTA) firmware pipelines, and AI-driven sensor-fusion perception systems (LiDAR, radar, and cameras). My study evaluated how compromises in external infotainment or telematics interfaces can cascade into safety-critical physical actuation.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Skills &amp; Values Practiced</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Evaluating cyber-physical systems broadened my threat-modeling perspective beyond traditional IT networks. Analyzing historical benchmarks like the <strong class="text-offwhite">2015 Jeep Uconnect remote compromise</strong> alongside modern adversarial machine-learning attacks against LiDAR perception reinforced why hardware-enforced gateway isolation, cryptographic message authentication, and defense-in-depth are vital wherever digital compromises threaten physical safety—a principle directly relevant to naval and defense platforms.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-offwhite">Portfolio Evidence &amp; Research Brief</h2>
+              <p class="text-sm text-slateLight mt-1">Executive summary of connected vehicle attack vectors and hardware/cryptographic mitigations.</p>
+            </div>
+            <button type="button" onclick="openArtifactModal('cyse495')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyber text-navy-900 font-bold text-xs sm:text-sm hover:bg-cyber/90 transition-colors shrink-0">
+              <span>Expand Full-Screen Brief</span>
+            </button>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-600 rounded-xl p-5 sm:p-7 space-y-4 text-sm text-slateLight leading-relaxed">
+            <div class="border-b border-navy-600 pb-3">
+              <span class="font-mono text-xs text-cyber uppercase">ARTIFACT • CYBER-PHYSICAL RESEARCH BRIEF (MAY 2026)</span>
+              <h3 class="text-lg font-bold text-offwhite mt-0.5">Securing Connected &amp; Autonomous Vehicle Architectures</h3>
+            </div>
+            <ul class="list-disc list-inside space-y-2">
+              <li><strong class="text-offwhite">In-Vehicle Network &amp; CAN Bus Risks:</strong> Legacy CAN protocols lack native message authentication and encryption, allowing compromised Electronic Control Units (ECUs) to broadcast spoofed braking or steering frames unless isolated by secure central gateways.</li>
+              <li><strong class="text-offwhite">Remote Entry Points (Telematics, V2X &amp; OTA):</strong> Case analysis of the 2015 Jeep Uconnect exploit demonstrated how exposed cellular interfaces bridged infotainment systems to critical chassis controls; mitigated today via cryptographic code signing on OTA updates and hardware security modules (HSMs).</li>
+              <li><strong class="text-offwhite">Adversarial Sensor-Fusion Threats:</strong> Evaluated LiDAR spoofing and optical perturbation attacks against autonomous perception pipelines, recommending multi-modal sensor cross-validation and anomaly detection.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-navy-600 flex flex-wrap justify-between gap-3">
+          <a href="#course-cyse406" data-route="course-cyse406" class="px-4 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-slateLight hover:text-cyber">← Previous: CYSE 406</a>
+          <a href="#course-it450" data-route="course-it450" class="px-4 py-2 rounded-lg bg-cyber/15 border border-cyber/40 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900">Next Course: IT 450 (AI-Driven IT Operations) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SUBPAGE 5.5: IT 450 (AI-DRIVEN IT OPERATIONS & GOVERNANCE)            -->
+    <!-- ===================================================================== -->
+    <section id="page-it450" class="page-view" aria-labelledby="it450-heading">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs font-mono text-slateMuted">
+        <a href="#courses" data-route="courses" class="text-cyber hover:underline">← All Courses</a>
+        <span>/</span>
+        <span class="text-offwhite">IT 450: AI-Driven IT Operations &amp; Governance</span>
+      </nav>
+
+      <div class="bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+        <div class="border-b border-navy-600 pb-6">
+          <span class="font-mono text-xs uppercase tracking-wider text-cyber">Spring 2026 • Old Dominion University • Enterprise Strategy &amp; Ethics</span>
+          <h1 id="it450-heading" class="text-2xl sm:text-4xl font-extrabold text-offwhite mt-1">
+            IT 450: AI-Driven IT Operations &amp; Security Governance
+          </h1>
+          <p class="text-sm sm:text-base text-oduGold font-medium mt-1">
+            Research Artifact: Predictive Analytics, Automated Incident Response &amp; Ethical AI Governance Study
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Course &amp; Project Overview</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Conducted in April–May 2026, my <strong class="text-offwhite">AI-Driven IT Operations (AIOps)</strong> research project examined how enterprise IT and security teams integrate machine learning into operational workflows. The study analyzed practical deployment strategies for <strong class="text-cyber">predictive infrastructure analytics, automated alert correlation, SOAR incident response playbooks, and intelligent resource allocation</strong>, alongside the governance frameworks needed to manage data privacy, algorithmic bias, and operational security risks.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl font-bold text-offwhite">Skills &amp; Values Practiced</h2>
+          <p class="text-sm sm:text-base text-slateLight leading-relaxed">
+            Having experienced alert sprawl firsthand in the SOC, researching AIOps helped me evaluate automation critically: AI can dramatically accelerate anomaly detection and reduce mean-time-to-respond (MTTR), yet <strong class="text-offwhite">human-in-the-loop oversight</strong> remains indispensable to prevent false-positive automated containment or sensitive telemetry leakage. This balance between technological innovation and ethical governance exemplifies ODU's interdisciplinary cybersecurity mission.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-offwhite">Portfolio Evidence &amp; Governance Brief</h2>
+              <p class="text-sm text-slateLight mt-1">Policy and architectural analysis of AIOps deployment in enterprise security environments.</p>
+            </div>
+            <button type="button" onclick="openArtifactModal('it450')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyber text-navy-900 font-bold text-xs sm:text-sm hover:bg-cyber/90 transition-colors shrink-0">
+              <span>Expand Full-Screen Study</span>
+            </button>
+          </div>
+
+          <div class="bg-navy-900 border border-navy-600 rounded-xl p-5 sm:p-7 space-y-4 text-sm text-slateLight leading-relaxed">
+            <div class="border-b border-navy-600 pb-3">
+              <span class="font-mono text-xs text-cyber uppercase">ARTIFACT • AIOPS &amp; SECURITY GOVERNANCE STUDY (MAY 2026)</span>
+              <h3 class="text-lg font-bold text-offwhite mt-0.5">Balancing Automated Threat Response with Data Privacy &amp; Human Oversight</h3>
+            </div>
+            <ul class="list-disc list-inside space-y-2">
+              <li><strong class="text-offwhite">Predictive Analytics &amp; Proactive Defense:</strong> Machine learning baselines across SIEM/EDR telemetry identify subtle behavioral drift and infrastructure bottlenecks prior to service outages.</li>
+              <li><strong class="text-offwhite">Automated Incident Response Guardrails:</strong> Recommended tiered SOAR automation—allowing low-risk enrichment automatically while requiring analyst approval before isolating critical production servers.</li>
+              <li><strong class="text-offwhite">Data Privacy &amp; Ethical AI Compliance:</strong> Addressed risks of ingesting sensitive PII/PHI into external AI models, advocating for local model hosting, strict role-based access controls, and auditable decision logs aligned with NIST AI RMF principles.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-navy-600 flex flex-wrap justify-between gap-3">
+          <a href="#course-cyse495" data-route="course-cyse495" class="px-4 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-slateLight hover:text-cyber">← Previous: CYSE 495</a>
+          <a href="#courses" data-route="courses" class="px-4 py-2 rounded-lg bg-cyber/15 border border-cyber/40 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900">Return to All 5 Courses Overview →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: CONTACT                                                       -->
+    <!-- ===================================================================== -->
+    <section id="page-contact" class="page-view" aria-labelledby="contact-heading">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-cyber">Connect &amp; Professional Inquiries</span>
+        <h1 id="contact-heading" class="text-3xl sm:text-4xl font-extrabold text-offwhite mt-1">Contact Kiam Jackson</h1>
+        <p class="text-base text-slateLight mt-2 max-w-3xl leading-relaxed">
+          Whether you are a cybersecurity hiring manager, a U.S. Navy officer recruiter, an Old Dominion University faculty member, or an ePortfolio reviewer, I welcome the opportunity to discuss my SOC experience, academic research, and career readiness.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Direct Contact Cards with One-Click Copy -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <div class="bg-navy-800 border border-navy-600 rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-cyber uppercase block">Primary Personal Email</span>
+              <a href="mailto:kiamj244@gmail.com" class="text-base font-semibold text-offwhite hover:text-cyber break-all">kiamj244@gmail.com</a>
+            </div>
+            <button type="button" onclick="copyText('kiamj244@gmail.com', 'Primary email copied to clipboard')" aria-label="Copy kiamj244@gmail.com" class="px-3 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900 transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <div class="bg-navy-800 border border-navy-600 rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-oduGold uppercase block">Old Dominion University Email</span>
+              <a href="mailto:kjack079@odu.edu" class="text-base font-semibold text-offwhite hover:text-cyber break-all">kjack079@odu.edu</a>
+            </div>
+            <button type="button" onclick="copyText('kjack079@odu.edu', 'ODU email copied to clipboard')" aria-label="Copy kjack079@odu.edu" class="px-3 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900 transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <div class="bg-navy-800 border border-navy-600 rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-slateMuted uppercase block">Alternate iCloud Email</span>
+              <a href="mailto:jackson.kiam@icloud.com" class="text-base font-semibold text-offwhite hover:text-cyber break-all">jackson.kiam@icloud.com</a>
+            </div>
+            <button type="button" onclick="copyText('jackson.kiam@icloud.com', 'iCloud email copied to clipboard')" aria-label="Copy jackson.kiam@icloud.com" class="px-3 py-2 rounded-lg bg-navy-900 border border-navy-600 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900 transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <div class="bg-navy-800 border border-navy-600 rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-cyber uppercase block">LinkedIn Profile</span>
+              <a href="https://www.linkedin.com/in/kiam-jackson-9734a2257" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-semibold text-offwhite hover:text-cyber underline decoration-navy-600">
+                linkedin.com/in/kiam-jackson-9734a2257
+              </a>
+            </div>
+            <a href="https://www.linkedin.com/in/kiam-jackson-9734a2257" target="_blank" rel="noopener noreferrer" aria-label="Open Kiam Jackson LinkedIn Profile in new tab" class="px-3 py-2 rounded-lg bg-cyber/15 border border-cyber/40 text-xs font-mono text-cyber hover:bg-cyber hover:text-navy-900 transition-colors shrink-0">
+              Open ↗
+            </a>
+          </div>
+
+          <div class="bg-navy-800 border border-navy-600 rounded-2xl p-5">
+            <span class="font-mono text-xs text-slateMuted uppercase block">Location &amp; Availability</span>
+            <p class="text-base font-semibold text-offwhite mt-0.5">Norfolk / Hampton Roads, Virginia</p>
+            <p class="text-xs text-slateLight mt-1">Available for Cybersecurity Analyst roles, SOC internships, and U.S. Navy Cyber Officer interviews.</p>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Message Form -->
+        <div class="lg:col-span-7 bg-navy-800 border border-navy-600 rounded-2xl p-6 sm:p-8 shadow-xl">
+          <h2 class="text-xl font-bold text-offwhite mb-2">Send a Direct Message</h2>
+          <p class="text-sm text-slateLight mb-6">
+            Complete the form below to compose a pre-addressed message directly to Kiam Jackson.
+          </p>
+
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-mono uppercase text-slateLight mb-1.5">Your Name <span class="text-cyber">*</span></label>
+                <input type="text" id="sender-name" name="name" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-navy-600 text-offwhite placeholder-slateMuted/60 text-sm focus:border-cyber" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-mono uppercase text-slateLight mb-1.5">Your Email <span class="text-cyber">*</span></label>
+                <input type="email" id="sender-email" name="email" required placeholder="jane.doe@organization.com" class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-navy-600 text-offwhite placeholder-slateMuted/60 text-sm focus:border-cyber" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-subject" class="block text-xs font-mono uppercase text-slateLight mb-1.5">Inquiry Topic</label>
+              <select id="sender-subject" name="subject" class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-navy-600 text-offwhite text-sm focus:border-cyber">
+                <option value="Cybersecurity Analyst / SOC Opportunity">Cybersecurity Analyst / SOC Opportunity</option>
+                <option value="U.S. Navy Cyber Officer / Recruitment">U.S. Navy Cyber Officer / Recruitment</option>
+                <option value="ODU IDS 493 ePortfolio Feedback">ODU IDS 493 ePortfolio Feedback</option>
+                <option value="General Networking Inquiry">General Networking Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-xs font-mono uppercase text-slateLight mb-1.5">Message <span class="text-cyber">*</span></label>
+              <textarea id="sender-message" name="message" rows="5" required placeholder="Hello Kiam, I reviewed your ODU Cybersecurity ePortfolio and would like to connect regarding..." class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-navy-600 text-offwhite placeholder-slateMuted/60 text-sm focus:border-cyber"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyber text-navy-900 font-bold text-sm hover:bg-cyber/90 transition-colors shadow-lg">
+                <span>Compose &amp; Send Email</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </button>
+              <span id="form-status" role="status" aria-live="polite" class="text-xs font-mono text-cyber"></span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-Screen Artifact Reader Modal (Keyboard & Screen-Reader Accessible) -->
+  <div id="artifact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-artifact-title" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
+    <div class="max-w-4xl mx-auto bg-navy-800 border border-cyber/50 rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="flex items-center justify-between px-6 py-4 bg-navy-900 border-b border-navy-600">
+        <div>
+          <span id="modal-artifact-tag" class="font-mono text-xs text-cyber uppercase block">FULL ARTIFACT VIEWER</span>
+          <h2 id="modal-artifact-title" class="text-lg sm:text-xl font-bold text-offwhite">Artifact Title</h2>
+        </div>
+        <button type="button" id="close-modal-btn" aria-label="Close artifact reader" class="px-3.5 py-2 rounded-lg bg-navy-800 border border-navy-600 text-xs font-mono text-offwhite hover:border-cyber hover:text-cyber">
+          ESC / Close ✕
+        </button>
+      </div>
+      <div id="modal-artifact-body" class="p-6 sm:p-8 text-sm sm:text-base text-slateLight leading-relaxed space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Toast Notification Region -->
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
+
+  <!-- Footer with Accessibility Statement & Sitemap -->
+  <footer class="bg-navy-950 border-t border-navy-600/80 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-navy-600/60">
+        <div>
+          <span class="font-bold text-offwhite text-base">Kiam Jackson • Cybersecurity ePortfolio</span>
+          <p class="text-xs text-slateMuted mt-2 leading-relaxed">
+            Prepared for IDS 493 at Old Dominion University (Norfolk, Virginia). Showcasing academic coursework, SOC threat triage operations, and U.S. Navy cyber career readiness.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs uppercase text-cyber font-semibold mb-2.5">Portfolio Navigation</h2>
+          <ul class="grid grid-cols-2 gap-1.5 text-xs text-slateLight">
+            <li><a href="#home" data-route="home" class="hover:text-cyber">Home</a></li>
+            <li><a href="#resume" data-route="resume" class="hover:text-cyber">Resume</a></li>
+            <li><a href="#skills" data-route="skills" class="hover:text-cyber">Skills</a></li>
+            <li><a href="#ids493" data-route="ids493" class="hover:text-cyber">IDS 493 Reflection</a></li>
+            <li><a href="#courses" data-route="courses" class="hover:text-cyber">Courses (All 5)</a></li>
+            <li><a href="#contact" data-route="contact" class="hover:text-cyber">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-mono text-xs uppercase text-oduGold font-semibold mb-2.5">Accessibility Statement</h2>
+          <p class="text-xs text-slateMuted leading-relaxed">
+            This ePortfolio is intentionally designed for universal usability in alignment with WCAG 2.1 AA standards—featuring semantic HTML5 landmarks, keyboard-focus indicators, skip-navigation links, high-contrast typography, descriptive alt attributes, and self-contained document viewers.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slateMuted">
+        <p>© 2026 Kiam Jackson • Old Dominion University B.S. Cybersecurity</p>
+        <p>Norfolk, Virginia • <a href="mailto:kiamj244@gmail.com" class="text-cyber hover:underline">kiamj244@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive SPA Routing, Accessibility, Copy & Modal Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      const VALID_ROUTES = [
+        'home',
+        'resume',
+        'skills',
+        'ids493',
+        'courses',
+        'course-cs462',
+        'course-cyse368',
+        'course-cyse406',
+        'course-cyse495',
+        'course-it450',
+        'contact'
+      ];
+
+      // Full Artifact Data for Full-Screen Accessible Reader Modal
+      const ARTIFACTS = {
+        cs462: {
+          tag: 'CS 462 CAPSTONE RESEARCH PAPER • MAY 2026',
+          title: 'The Change Healthcare Ransomware Attack: How One Breach Was Able to Disrupt the Care of Americans',
+          html: `
+            <p class="text-xs font-mono text-cyber">Author: Kiam Jackson | Course: CS 462 (Old Dominion University) | Instructor: Prof. Zehra</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">1. Introduction &amp; National Healthcare Impact</h3>
+            <p>In February 2024, the ALPHV/BlackCat ransomware group breached Change Healthcare, a subsidiary of UnitedHealth Group responsible for clearing approximately 15 billion medical transactions per year and interfacing with one in three U.S. patient records. When Change Healthcare disconnected its systems to contain the intrusion, pharmacies, hospitals, and independent clinics across the United States lost the ability to verify insurance coverage, process claims, or dispense prescriptions electronically.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">2. Technical Root-Cause &amp; Kill Chain Analysis</h3>
+            <p>Post-incident investigations revealed that attackers gained initial access using compromised credentials on an external Citrix remote-access portal that lacked Multifactor Authentication (MFA). Over a nine-day dwell time, threat actors leveraged valid administrative utilities—including PowerShell and Active Directory enumeration—to move laterally, harvest domain credentials, and exfiltrate over 6 terabytes of sensitive patient data before deploying encryption payloads.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">3. Defense-in-Depth Remediation Framework</h3>
+            <ul class="list-disc list-inside space-y-1.5">
+              <li><strong class="text-offwhite">Mandatory Phishing-Resistant MFA:</strong> Eliminate single-factor authentication across all remote access gateways, legacy Citrix servers, and privileged accounts.</li>
+              <li><strong class="text-offwhite">Zero Trust Network Segmentation:</strong> Enforce strict micro-segmentation between corporate IT environments and mission-critical healthcare clearinghouse infrastructure.</li>
+              <li><strong class="text-offwhite">Immutable Offline Backups &amp; Continuity Planning:</strong> Maintain air-gapped backups and pre-validated manual/secondary clearinghouse failover procedures.</li>
+            </ul>
+            <h3 class="text-lg font-bold text-offwhite pt-2">4. Annotated Bibliography</h3>
+            <p class="text-xs text-slateMuted">• U.S. Department of Health &amp; Human Services (HHS) Office for Civil Rights (2024). Change Healthcare Breach Portal &amp; HIPAA Compliance Updates.<br/>• CISA &amp; FBI Joint Advisory AA23-353A (2024). #StopRansomware: ALPHV BlackCat TTPs &amp; Mitigations.<br/>• U.S. Senate Finance Committee Hearing Record (May 2024). Testimony on the Change Healthcare Cyberattack.</p>
+          `
+        },
+        cyse368: {
+          tag: 'CYSE 368 EXPERIENTIAL SOC ARTIFACT • FALL 2026',
+          title: 'Enterprise Alert Triage & EDR Process-Tree Investigation Report',
+          html: `
+            <p class="text-xs font-mono text-cyber">Analyst: Kiam Jackson | Environment: ODU Student Security Operations Center (SOC)</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">1. Alert Summary</h3>
+            <p>CrowdStrike Falcon generated a medium-severity behavioral Indicator of Attack (IOA) alert when a university workstation spawned <code class="font-mono text-cyber">cmd.exe</code> downstream from Microsoft Word (<code class="font-mono text-cyber">WINWORD.EXE</code>). Because Office-spawned command shells are a classic macro-malware vector, the alert was prioritized for immediate triage.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">2. Step-by-Step Investigation Workflow</h3>
+            <ul class="list-disc list-inside space-y-1.5">
+              <li><strong class="text-offwhite">Process-Tree Inspection:</strong> Traced lineage from <code class="font-mono text-xs">explorer.exe → WINWORD.EXE → Paperpile.exe → cmd.exe</code>. Identified <code class="font-mono text-xs">Paperpile.exe</code> as a legitimate academic reference-management add-in used by faculty and researchers.</li>
+              <li><strong class="text-offwhite">Hash &amp; Binary Verification:</strong> Validated SHA256 and MD5 hashes in VirusTotal (0/72 detections) and confirmed the parent executable resided in the user's legitimate <code class="font-mono text-xs">%LocalAppData%</code> directory.</li>
+              <li><strong class="text-offwhite">SIEM &amp; KQL Correlation:</strong> Executed Microsoft Defender Advanced Hunting KQL queries and checked IBM QRadar firewall logs, confirming no outbound C2 traffic, no encoded PowerShell (<code class="font-mono text-xs">-enc</code>), and only local JSON bibliography formatting.</li>
+            </ul>
+            <h3 class="text-lg font-bold text-offwhite pt-2">3. Disposition &amp; Escalation Note</h3>
+            <p>Classified as a <strong class="text-cyber">Benign Positive / False Positive</strong> caused by legitimate citation software behavior. Documented full process tree, hash reputation, and CLI evidence in the SOC ticket queue.</p>
+          `
+        },
+        cyse406: {
+          tag: 'CYSE 406 PENETRATION TESTING LAB REPORT • FALL 2026',
+          title: 'Active Reconnaissance & Controlled Exploitation on Isolated Virtual Targets',
+          html: `
+            <p class="text-xs font-mono text-cyber">Author: Kiam Jackson | Lab Stack: Kali Linux, Metasploitable2, Oracle VirtualBox</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">1. Lab Scope &amp; Network Isolation</h3>
+            <p>All testing was conducted strictly within an isolated host-only VirtualBox subnet (<code class="font-mono text-cyber">192.168.56.0/24</code>) to prevent external network exposure while practicing real-world reconnaissance and vulnerability validation workflows.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">2. Enumeration &amp; Findings</h3>
+            <p>Using <code class="font-mono text-cyber">nmap -sC -sV -O</code> alongside passive OSINT tools (<code class="font-mono text-cyber">dig</code>, <code class="font-mono text-cyber">WHOIS</code>, Shodan, Netcraft), multiple high-risk services were enumerated on the target host, including outdated FTP (vsftpd 2.3.4), unencrypted Telnet, and vulnerable Samba/RPC daemons.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">3. Defensive Remediation Plan</h3>
+            <p>Recommended immediate decommissioning of plaintext protocols (FTP/Telnet) in favor of SSH with key-based authentication, strict ingress filtering via host firewalls, and SIEM alerting on anomalous port-scan sweeps.</p>
+          `
+        },
+        cyse495: {
+          tag: 'CYSE 495 RESEARCH BRIEF • SPRING 2026',
+          title: 'Autonomous & Connected Vehicle Attack Surface & Sensor-Fusion Security',
+          html: `
+            <p class="text-xs font-mono text-cyber">Author: Kiam Jackson | Focus: Cyber-Physical &amp; Automotive Security</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">1. Convergence of IT and Safety-Critical Systems</h3>
+            <p>Connected and autonomous vehicles integrate external wireless attack surfaces (cellular telematics, Wi-Fi, Bluetooth, V2X, and OTA update servers) with internal CAN bus control networks and perception sensors (LiDAR, radar, cameras).</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">2. Case Analysis &amp; Threat Vectors</h3>
+            <p>Examined the 2015 Jeep Uconnect compromise—where attackers pivoted from an exposed cellular infotainment head unit onto the internal CAN bus—as well as modern adversarial spoofing attacks against LiDAR point clouds and camera object-recognition models.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">3. Architectural Safeguards</h3>
+            <p>Advocated for hardware-isolated domain controllers separating infotainment from powertrain/braking CAN buses, cryptographic message authentication (SecOC), signed OTA firmware packages, and multi-sensor anomaly cross-checking.</p>
+          `
+        },
+        it450: {
+          tag: 'IT 450 GOVERNANCE & ARCHITECTURE STUDY • SPRING 2026',
+          title: 'AI-Driven IT Operations: Predictive Analytics, Automated Response & Ethical Governance',
+          html: `
+            <p class="text-xs font-mono text-cyber">Author: Kiam Jackson | Focus: AIOps, SOAR &amp; Ethical Risk Management</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">1. Operational Value of AIOps in Security Environments</h3>
+            <p>Modern enterprise networks generate more telemetry than human analysts can manually inspect in real time. AI-driven IT operations leverage anomaly detection and predictive analytics to cluster correlated alerts, forecast infrastructure failures, and surface high-priority threats faster.</p>
+            <h3 class="text-lg font-bold text-offwhite pt-2">2. Risk, Privacy &amp; Human-in-the-Loop Governance</h3>
+            <p>Unchecked automation introduces risks including false-positive service disruptions, adversarial poisoning of training telemetry, and privacy exposure if sensitive logs are transmitted to third-party AI APIs. Organizations should enforce NIST AI Risk Management Framework controls, keep destructive containment actions behind human analyst approval gates, and audit model outputs regularly.</p>
+          `
+        }
+      };
+
+      // Navigate between views cleanly
+      function navigateTo(routeName, updateHash = true) {
+        const cleanRoute = VALID_ROUTES.includes(routeName) ? routeName : 'home';
+
+        // Toggle page views
+        document.querySelectorAll('.page-view').forEach(section => {
+          section.classList.remove('active');
+        });
+        const targetSection = document.getElementById('page-' + cleanRoute);
+        if (targetSection) {
+          targetSection.classList.add('active');
+        }
+
+        // Update active nav styling
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const linkRoute = link.getAttribute('data-route');
+          const isCoursesParent = linkRoute === 'courses' && cleanRoute.startsWith('course-');
+          if (linkRoute === cleanRoute || isCoursesParent) {
+            link.classList.add('text-cyber', 'bg-navy-800');
+          } else {
+            link.classList.remove('text-cyber', 'bg-navy-800');
+          }
+        });
+
+        // Close mobile drawer if open
+        const mobileDrawer = document.getElementById('mobile-nav-drawer');
+        const mobileBtn = document.getElementById('mobile-menu-toggle');
+        if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+          mobileDrawer.classList.add('hidden');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (updateHash && window.location.hash !== '#' + cleanRoute) {
+          history.pushState(null, '', '#' + cleanRoute);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Bind all internal route links
+      document.addEventListener('click', function (e) {
+        const routeTrigger = e.target.closest('[data-route]');
+        if (routeTrigger) {
+          e.preventDefault();
+          const targetRoute = routeTrigger.getAttribute('data-route');
+          navigateTo(targetRoute, true);
+        }
+      });
+
+      // Handle browser back/forward hash changes
+      window.addEventListener('hashchange', function () {
+        const hashRoute = window.location.hash.replace('#', '') || 'home';
+        navigateTo(hashRoute, false);
+      });
+
+      // Initial route load
+      const initialRoute = window.location.hash.replace('#', '') || 'home';
+      navigateTo(initialRoute, false);
+
+      // Mobile Navigation Toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+          mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
+          mobileDrawer.classList.toggle('hidden');
+        });
+      }
+
+      // Personal Headshot Uploader (lets Kiam display his clean photo without banner)
+      const headshotInput = document.getElementById('headshot-upload');
+      if (headshotInput) {
+        headshotInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            const img = document.getElementById('uploaded-profile-img');
+            const svg = document.getElementById('default-profile-svg');
+            if (img && svg) {
+              img.src = evt.target.result;
+              img.classList.remove('hidden');
+              svg.classList.add('hidden');
+              showToast('Profile photograph loaded cleanly.');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Accessible Toast Helper
+      window.showToast = function (message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'bg-navy-800 border border-cyber text-offwhite px-4 py-3 rounded-xl shadow-2xl text-xs font-mono flex items-center gap-2 mb-2';
+        toast.innerHTML = '<span class="w-2 h-2 rounded-full bg-cyber"></span><span>' + message + '</span>';
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 3200);
+      };
+
+      // Clipboard Copy Helper (uses execCommand fallback for iFrame reliability)
+      window.copyText = function (text, successMessage) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(successMessage || 'Copied to clipboard');
+        } catch (err) {
+          showToast('Copy failed — please select and copy manually.');
+        }
+      };
+
+      // Full-Screen Artifact Reader Modal Controls
+      let lastFocusedElement = null;
+      const modal = document.getElementById('artifact-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      window.openArtifactModal = function (artifactKey) {
+        const data = ARTIFACTS[artifactKey];
+        if (!data || !modal) return;
+        lastFocusedElement = document.activeElement;
+        document.getElementById('modal-artifact-tag').textContent = data.tag;
+        document.getElementById('modal-artifact-title').textContent = data.title;
+        document.getElementById('modal-artifact-body').innerHTML = data.html;
+        modal.classList.remove('hidden');
+        if (closeModalBtn) closeModalBtn.focus();
+      };
+
+      function closeArtifactModal() {
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        if (lastFocusedElement) lastFocusedElement.focus();
+      }
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeArtifactModal);
+      }
+
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeArtifactModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeArtifactModal();
+      });
+
+      // Contact Form Submission Handler
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const email = document.getElementById('sender-email').value.trim();
+          const subject = document.getElementById('sender-subject').value;
+          const message = document.getElementById('sender-message').value.trim();
+          const statusEl = document.getElementById('form-status');
+
+          if (!name || !email || !message) {
+            statusEl.textContent = 'Please complete all required fields (*).';
+            statusEl.className = 'text-xs font-mono text-oduGold';
+            return;
+          }
+
+          statusEl.textContent = 'Message prepared! Opening your default mail client...';
+          statusEl.className = 'text-xs font-mono text-cyber';
+          showToast('Opening pre-addressed email to kiamj244@gmail.com');
+
+          const mailtoBody = encodeURIComponent(
+            `From: ${name} (${email})\n\n${message}`
+          );
+          const mailtoSubject = encodeURIComponent(`[ePortfolio Inquiry] ${subject}`);
+          window.location.href = `mailto:kiamj244@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
